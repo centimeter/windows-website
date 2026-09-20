@@ -18,40 +18,17 @@
             <img src="img/Win95PaintLogo.webp" alt="Art & Writing Portfolio">
             <span>Art Portfolio</span>
         </div>
-        <div class="icon" onclick="window.open('https://www.linkedin.com/in/clairetraweek/', '_blank')">
+        <div class="icon" data-href="https://www.linkedin.com/in/clairetraweek/">
             <img src="img/network.png" alt="LinkedIn">
             <span>LinkedIn</span>
         </div>
-        <div class="icon" onclick="window.open('https://www.instagram.com/clairetraweek', '_blank')">
+        <div class="icon" data-href="https://www.instagram.com/clairetraweek">
             <img src="img/open_folder.png" alt="Insta">
             <span>Instagram</span>
         </div>
     </div>
-    <div class="block win95-window" style="height:100px; width:250px">
-        <div class="title-bar">
-            <div class="title-bar-text">User Feedback</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize" class = "minimize"></button>
-                <button aria-label="Maximize" class = "maximize"></button>
-                <button aria-label="Close" class = "close"></button>
-            </div>
-        </div>
-        <div class="window-body">
-            <div class="parent-container">   
-                <div style="display:flex; flex: 1; align-items: center; justify-content: center;">
-                    <img src = "img/fax.png" style="width: 100%; max-height: 100%;">
-                </div>
-                <div style="display:flex; flex: 3; align-items: center; justify-content: center; flex-direction: column;">
-                    <p style= "line-height: 1em;">A real quote:<br>
-                        <span style = "font-weight: normal; line-height: 1em;">"It's a nice start, but I don't get why they're moving. It's kind of hard to click on things when they keep getting covered up"</span>
-                    </p>
-                </div>
-                
-            </div>
-        </div>
-    </div>
 
-    <div class="block win95-window" style="height:150px;">
+    <div class="block win95-window" id="about-me-window" style="top: 20px; right: 20px; width: 280px; height: 150px;">
         <div class="title-bar">
             <div class="title-bar-text">About Me</div>
             <div class="title-bar-controls">
@@ -74,7 +51,7 @@
         </div>
     </div>
 
-    <div class="block win95-window" style="height:100px; width:250px">
+    <div class="block win95-window" style="top: 190px; right: 20px; width: 280px; height: 120px;">
         <div class="title-bar">
             <div class="title-bar-text">How to use this site</div>
             <div class="title-bar-controls">
@@ -84,16 +61,16 @@
             </div>
         </div>
         <div class="window-body">
-            <div class="parent-container">   
+            <div class="parent-container">
                 <div style="display:flex; flex: 1; align-items: center; justify-content: center;">
                     <img src = "img/warning.png" style="width: 40%; max-height: 100%;">
                 </div>
                 <div style="display:flex; flex: 3; align-items: center; justify-content: center; flex-direction: column;">
-                    <p style= "line-height: 1em;">Navigate with the desktop shortcuts. <br>
-                        <span style = "font-weight: normal; line-height: 1em;">Lots of things don't work yet but WIP</span>
+                    <p style= "line-height: 1.2em;">Click a desktop icon to explore.<br>
+                        <span style = "font-weight: normal;">Drag windows by their title bar. Use Start for quick links.</span>
                     </p>
                 </div>
-                
+
             </div>
         </div>
     </div>
@@ -238,8 +215,8 @@
                     <span>sitToStand.png</span>
                 </div>
                 <div class="file-item" data-content="fpgaVr.jpg">
-                    <img src="img/mech/fpgaVR.jpg" alt="Hard Drive" loading="lazy">
-                    <span>fpgaVR.jpg</span>
+                    <img src="img/mech/fpgaVr.jpg" alt="FPGA VR" loading="lazy">
+                    <span>fpgaVr.jpg</span>
                 </div>
                 <div class="file-item" data-content="baggageRamp.jpg">
                     <img src="img/mech/upliftFinal.png" alt="Hard Drive" loading="lazy">
@@ -398,7 +375,7 @@
             </div>
         </div>
         <div class="window-body">
-            <img style="width:100%" src="img/mech/amiraTerra.webp " alt="image of Amira Terra cooling product" loading="lazy">
+            <img style="width:100%" src="img/mech/amiraTerra.webp" alt="image of Amira Terra cooling product" loading="lazy">
             <p class="portfolio-text">During covid, some friends and I started building an in bed cooling device that can predict
                 and prevent hot flashes for menopausal women. This turned into a startup, and a product called the Amira Terra that 
                 is available today at amira.care. As a cofounder, I worked on hardware and some operations for the startup.
@@ -434,7 +411,7 @@
 
     <div class="window content-window" id="monk.jpg-window">
         <div class="title-bar">
-            <div class="title-bar-text">Floating</div>
+            <div class="title-bar-text">Monk</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="close"></button>
             </div>
@@ -447,7 +424,7 @@
 
     <div class="window content-window" id="opposites.jpg-window">
         <div class="title-bar">
-            <div class="title-bar-text">Floating</div>
+            <div class="title-bar-text">Opposites</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="close"></button>
             </div>
@@ -460,7 +437,7 @@
 
     <div class="window content-window" id="statue1.jpg-window">
         <div class="title-bar">
-            <div class="title-bar-text">Floating</div>
+            <div class="title-bar-text">Statue 1</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="close"></button>
             </div>
@@ -473,7 +450,7 @@
 
     <div class="window content-window" id="statue2.jpg-window">
         <div class="title-bar">
-            <div class="title-bar-text">Floating</div>
+            <div class="title-bar-text">Statue 2</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="close"></button>
             </div>
@@ -549,6 +526,30 @@
         </div>
     </div>
     
+    <div id="start-menu" style="display:none;">
+        <ul>
+            <li class="menu-item" data-action="about-me">
+                <img src="img/claire.png" alt=""><span>About Me</span>
+            </li>
+            <li class="menu-item" data-action="mechanical-portfolio">
+                <img src="img/open_folder.png" alt=""><span>Mechanical Portfolio</span>
+            </li>
+            <li class="menu-item" data-action="art-portfolio">
+                <img src="img/Win95PaintLogo.webp" alt=""><span>Art Portfolio</span>
+            </li>
+            <li class="menu-item" data-href="https://www.linkedin.com/in/clairetraweek/">
+                <img src="img/network.png" alt=""><span>LinkedIn</span>
+            </li>
+            <li class="menu-item" data-href="https://www.instagram.com/clairetraweek">
+                <img src="img/open_folder.png" alt=""><span>Instagram</span>
+            </li>
+            <li class="menu-separator"></li>
+            <li class="menu-item" data-action="shutdown">
+                <img src="img/warning.png" alt=""><span>Shut Down...</span>
+            </li>
+        </ul>
+    </div>
+
     <div id="taskbar">
         <button id="start-button">
             <img src="img/windows_move.png" alt="Windows logo" style="height:120%">

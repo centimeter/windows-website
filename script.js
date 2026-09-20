@@ -1,10 +1,4 @@
-// Get all the blocks
-const blocks = document.querySelectorAll('.block');
-
-// Set up animation parameters
-const fps = 60;
-const interval = 1000 / fps;
-
+// --- Dynamically generated art content windows (kept from original; currently orphaned) ---
 const windowData = [
     {
         id: "dragonSticker",
@@ -92,7 +86,7 @@ const windowData = [
         title: "Reflective Coat",
         content: `
             <img style="width:100%" src="img/art/reflectivecoat.jpg" alt="image of canvas" loading="lazy">
-            <p class="portfolio-text">Sometimes cakes are made</p>
+            <p class="portfolio-text">First big sewing project in a while.</p>
         `
     }
 ];
@@ -116,239 +110,274 @@ function createWindows() {
     });
 }
 
-// Initialize block properties
-blocks.forEach(block => {
-    block.speedX = (Math.random() - 0.5) * 2; 
-    block.speedY = (Math.random() - 0.5) * 2;
-    block.posX = Math.random() * (window.innerWidth - block.offsetWidth);
-    block.posY = Math.random() * (window.innerHeight - block.offsetHeight);
-});
+createWindows();
 
-// Function to update block positions
-function updateBlocks() {
-    console.log("Updating blocks");
-    blocks.forEach(block => moveBlock(block));
-}
-
-function checkCollision(block1, block2) {
-    const left1 = block1.posX;
-    const right1 = block1.posX + block1.offsetWidth;
-    const top1 = block1.posY;
-    const bottom1 = block1.posY + block1.offsetHeight;
-
-    const left2 = block2.posX;
-    const right2 = block2.posX + block2.offsetWidth;
-    const top2 = block2.posY;
-    const bottom2 = block2.posY + block2.offsetHeight;
-
-    return !(left1 > right2 || right1 < left2 || top1 > bottom2 || bottom1 < top2);
-}
-
-const MIN_SPEED = 0.1;
-
-function applyMinimumSpeed(block) {
-    const speed = Math.sqrt(block.speedX * block.speedX + block.speedY * block.speedY);
-    if (speed > 0 && speed < MIN_SPEED) {
-        const factor = MIN_SPEED / speed;
-        block.speedX *= factor;
-        block.speedY *= factor;
+// --- Cascade positioning for windows opening at their default coords ---
+let cascadeIndex = 0;
+function applyCascadeIfDefault(win) {
+    if (!win.style.top && !win.style.left && !win.style.right) {
+        const offset = 50 + ((cascadeIndex * 30) % 200);
+        win.style.top = offset + 'px';
+        win.style.left = offset + 'px';
+        cascadeIndex++;
     }
 }
 
-function separateBlocks(block1, block2) {
-    const overlapX = (block1.offsetWidth + block2.offsetWidth) / 2 - Math.abs(block1.posX - block2.posX);
-    const overlapY = (block1.offsetHeight + block2.offsetHeight) / 2 - Math.abs(block1.posY - block2.posY);
-
-    if (overlapX > 0 && overlapY > 0) {
-        if (overlapX < overlapY) {
-            if (block1.posX < block2.posX) {
-                block1.posX -= overlapX / 2;
-                block2.posX += overlapX / 2;
-            } else {
-                block1.posX += overlapX / 2;
-                block2.posX -= overlapX / 2;
-            }
-        } else {
-            if (block1.posY < block2.posY) {
-                block1.posY -= overlapY / 2;
-                block2.posY += overlapY / 2;
-            } else {
-                block1.posY += overlapY / 2;
-                block2.posY -= overlapY / 2;
-            }
-        }
-    }
-}
-
-function moveBlock(block) {
-    // Update position
-    const newPosX = block.posX + block.speedX;
-    const newPosY = block.posY + block.speedY;
-
-
-    // Check for collision with other blocks
-    let collided = false;
-
-    if (!collided) {
-        block.posX = newPosX;
-        block.posY = newPosY;
-    }
-
-    // Check for collision with walls
-    if (block.posX <= 0 || block.posX + block.offsetWidth >= window.innerWidth) {
-        block.speedX *= -1;  // Reverse horizontal direction
-    }
-    if (block.posY <= 0 || block.posY + block.offsetHeight >= window.innerHeight) {
-        block.speedY *= -1;  // Reverse vertical direction
-    }
-
-    // Apply new position
-    block.style.left = `${block.posX}px`;
-    block.style.top = `${block.posY}px`;
-}
-
-window.addEventListener('resize', () => {
-    blocks.forEach(block => {
-        block.posX = Math.min(block.posX, window.innerWidth - block.offsetWidth);
-        block.posY = Math.min(block.posY, window.innerHeight - block.offsetHeight);
-    });
-
-    // Update clock
-    function updateClock() {
-        const now = new Date();
-        const timeString = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-        document.getElementById('clock').textContent = timeString;
-    }
-
-    setInterval(updateClock, 1000);
-    updateClock();  // Initial call to display time immediately
-
-    // Add window buttons to taskbar
-    function addWindowButton(window) {
-        const button = document.createElement('button');
-        button.className = 'taskbar-button';
-        button.textContent = window.querySelector('.title-bar-text').textContent;
-        button.style.cssText = `
-            height: 22px;
-            margin-right: 3px;
-            padding: 2px 5px;
-            background-color: #c0c0c0;
-            border: 1px solid;
-            border-top-color: #dfdfdf;
-            border-left-color: #dfdfdf;
-            border-right-color: #000;
-            border-bottom-color: #000;
-            text-align: left;
-            max-width: 150px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        `;
-
-        button.addEventListener('click', () => {
-            window.style.display = window.style.display === 'none' ? 'block' : 'none';
-        });
-
-        document.getElementById('taskbar-programs').appendChild(button);
-    }
-
-
-    // Start button functionality
-    document.getElementById('start-button').addEventListener('click', () => {
-        console.log('Start menu clicked!');
-        // Here you could implement a more complex start menu if desired
-    });
-});
-
-document.querySelectorAll('.icon').forEach(icon => {
-    icon.addEventListener('click', function() {
-        console.log(`Opening ${this.querySelector('span').textContent}`);
-        const windowId = this.getAttribute('id') + '-window';
-        console.log(windowId)
-        const window = document.getElementById(windowId);
-        
-        if (window) {
-            if (activeWindow) {
-                activeWindow.style.display = 'none';
-            }
-            window.style.display = 'block';
-            activeWindow = window;
-            bringToFront(window);
-        }
-        });
-});
+// --- Z-index stacking ---
 let activeWindow = null;
-
-document.querySelectorAll('.window .title-bar-controls button[aria-label="Close"]').forEach(button => {
-    button.addEventListener('click', function() {
-        this.closest('.window').style.display = 'none';
-        activeWindow = null;
-    });
-});
-
-function bringToFront(window) {
-    const windows = document.querySelectorAll('.window');
+function bringToFront(win) {
     let maxZIndex = 0;
-    windows.forEach(w => {
-        const zIndex = parseInt(w.style.zIndex || 0);
-        if (zIndex > maxZIndex) maxZIndex = zIndex;
+    document.querySelectorAll('.window, .win95-window').forEach(w => {
+        const z = parseInt(w.style.zIndex || 0);
+        if (z > maxZIndex) maxZIndex = z;
     });
-    window.style.zIndex = maxZIndex + 1;
+    win.style.zIndex = maxZIndex + 1;
+    activeWindow = win;
 }
 
-// Make windows draggable
-document.querySelectorAll('.window').forEach(makeWindowDraggable);
+// --- Taskbar program buttons ---
+const taskbarButtons = new Map();
 
-function makeWindowDraggable(window) {
+function ensureTaskbarButton(win) {
+    if (taskbarButtons.has(win)) return;
+    const btn = document.createElement('button');
+    btn.className = 'taskbar-button';
+    btn.textContent = win.querySelector('.title-bar-text')?.textContent || 'Window';
+    btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (win.style.display === 'none') {
+            win.style.display = 'block';
+            bringToFront(win);
+        } else if (activeWindow === win) {
+            win.style.display = 'none';
+        } else {
+            bringToFront(win);
+        }
+    });
+    document.getElementById('taskbar-programs').appendChild(btn);
+    taskbarButtons.set(win, btn);
+}
+
+function removeTaskbarButton(win) {
+    const btn = taskbarButtons.get(win);
+    if (btn) {
+        btn.remove();
+        taskbarButtons.delete(win);
+    }
+}
+
+// --- Window lifecycle ---
+function openWindow(win) {
+    applyCascadeIfDefault(win);
+    win.style.display = 'block';
+    bringToFront(win);
+    ensureTaskbarButton(win);
+}
+
+function closeWindow(win) {
+    win.style.display = 'none';
+    removeTaskbarButton(win);
+    if (activeWindow === win) activeWindow = null;
+}
+
+function minimizeWindow(win) {
+    win.style.display = 'none';
+    ensureTaskbarButton(win);
+}
+
+function toggleMaximize(win) {
+    if (win.classList.contains('maximized')) {
+        win.classList.remove('maximized');
+        win.style.top = win.dataset.preTop || '';
+        win.style.left = win.dataset.preLeft || '';
+        win.style.right = win.dataset.preRight || '';
+        win.style.width = win.dataset.preWidth || '';
+        win.style.height = win.dataset.preHeight || '';
+    } else {
+        win.dataset.preTop = win.style.top;
+        win.dataset.preLeft = win.style.left;
+        win.dataset.preRight = win.style.right;
+        win.dataset.preWidth = win.style.width;
+        win.dataset.preHeight = win.style.height;
+        win.classList.add('maximized');
+    }
+}
+
+// --- Dragging ---
+function makeWindowDraggable(win) {
+    const titleBar = win.querySelector('.title-bar');
+    if (!titleBar) return;
     let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-    window.querySelector('.title-bar').onmousedown = dragMouseDown;
+    titleBar.addEventListener('mousedown', dragMouseDown);
 
     function dragMouseDown(e) {
-        e = e || window.event;
+        if (e.target.closest('.title-bar-controls')) return;
         e.preventDefault();
         pos3 = e.clientX;
         pos4 = e.clientY;
-        document.onmouseup = closeDragElement;
-        document.onmousemove = elementDrag;
-        bringToFront(window);
+        document.addEventListener('mouseup', closeDragElement);
+        document.addEventListener('mousemove', elementDrag);
+        bringToFront(win);
     }
 
     function elementDrag(e) {
-        e = e || window.event;
         e.preventDefault();
         pos1 = pos3 - e.clientX;
         pos2 = pos4 - e.clientY;
         pos3 = e.clientX;
         pos4 = e.clientY;
-        window.style.top = (window.offsetTop - pos2) + "px";
-        window.style.left = (window.offsetLeft - pos1) + "px";
+        win.style.top = (win.offsetTop - pos2) + 'px';
+        win.style.left = (win.offsetLeft - pos1) + 'px';
+        win.style.right = '';
     }
 
     function closeDragElement() {
-        document.onmouseup = null;
-        document.onmousemove = null;
+        document.removeEventListener('mouseup', closeDragElement);
+        document.removeEventListener('mousemove', elementDrag);
     }
 }
 
+document.querySelectorAll('.window, .win95-window').forEach(makeWindowDraggable);
+
+// --- Title bar controls ---
+document.querySelectorAll('.title-bar-controls button[aria-label="Close"]').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const win = this.closest('.window, .win95-window');
+        if (win) closeWindow(win);
+    });
+});
+
+document.querySelectorAll('.title-bar-controls button[aria-label="Minimize"]').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const win = this.closest('.window, .win95-window');
+        if (win) minimizeWindow(win);
+    });
+});
+
+document.querySelectorAll('.title-bar-controls button[aria-label="Maximize"]').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const win = this.closest('.window, .win95-window');
+        if (win) toggleMaximize(win);
+    });
+});
+
+// --- Desktop icon clicks ---
+document.querySelectorAll('.icon').forEach(icon => {
+    icon.addEventListener('click', function() {
+        const href = this.getAttribute('data-href');
+        if (href) {
+            window.open(href, '_blank');
+            return;
+        }
+        const win = document.getElementById(this.getAttribute('id') + '-window');
+        if (win) openWindow(win);
+    });
+});
+
+// --- File-item clicks inside explorer windows ---
 document.querySelectorAll('.file-item').forEach(item => {
     item.addEventListener('click', function() {
         const contentId = this.getAttribute('data-content');
+        if (!contentId) return;
         const contentWindow = document.getElementById(contentId + '-window');
-        
-        if (contentWindow) {
-            contentWindow.style.display = 'block';
-            activeWindow = contentWindow;
-            bringToFront(contentWindow);
+        if (contentWindow) openWindow(contentWindow);
+    });
+});
+
+// --- Explorer menu bar stubs ---
+document.querySelectorAll('.menu-bar a').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        showDialog('Not implemented', "This menu hasn't been wired up yet. Use the desktop icons instead.");
+    });
+});
+
+// --- Clock ---
+function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent =
+        now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// --- Start menu ---
+const startMenu = document.getElementById('start-menu');
+const startButton = document.getElementById('start-button');
+
+startButton.addEventListener('click', e => {
+    e.stopPropagation();
+    startMenu.style.display = startMenu.style.display === 'block' ? 'none' : 'block';
+});
+
+document.addEventListener('click', e => {
+    if (startMenu.style.display === 'block'
+        && !startMenu.contains(e.target)
+        && !startButton.contains(e.target)) {
+        startMenu.style.display = 'none';
+    }
+});
+
+document.querySelectorAll('#start-menu .menu-item').forEach(item => {
+    item.addEventListener('click', () => {
+        startMenu.style.display = 'none';
+        const action = item.dataset.action;
+        const href = item.dataset.href;
+        if (action === 'shutdown') {
+            showShutdownScreen();
+        } else if (href) {
+            window.open(href, '_blank');
+        } else if (action) {
+            const target = document.getElementById(action + '-window');
+            if (target) openWindow(target);
         }
     });
 });
 
-createWindows();
-
-// This may have to come last?
-function animate() {
-    updateBlocks();
-    requestAnimationFrame(animate);
+// --- Shutdown flavor screen ---
+function showShutdownScreen() {
+    const overlay = document.createElement('div');
+    overlay.id = 'shutdown-overlay';
+    overlay.textContent = 'It is now safe to turn off your computer.';
+    overlay.title = 'Click anywhere to return';
+    overlay.addEventListener('click', () => overlay.remove());
+    document.body.appendChild(overlay);
 }
 
-requestAnimationFrame(animate);
+// --- Generic Win95-styled dialog ---
+function showDialog(title, message) {
+    const dlg = document.createElement('div');
+    dlg.className = 'window dialog-window';
+    dlg.innerHTML = `
+        <div class="title-bar">
+            <div class="title-bar-text">${title}</div>
+            <div class="title-bar-controls">
+                <button aria-label="Close" class="close"></button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="dialog-content">
+                <img src="img/warning.png" alt="">
+                <p>${message}</p>
+            </div>
+            <div class="dialog-actions">
+                <button class="dialog-ok">OK</button>
+            </div>
+        </div>
+    `;
+    dlg.style.display = 'block';
+    dlg.style.top = '30%';
+    dlg.style.left = '50%';
+    dlg.style.transform = 'translateX(-50%)';
+    dlg.style.width = '320px';
+    document.body.appendChild(dlg);
+    bringToFront(dlg);
+    makeWindowDraggable(dlg);
+
+    const cleanup = () => dlg.remove();
+    dlg.querySelector('.close').addEventListener('click', cleanup);
+    dlg.querySelector('.dialog-ok').addEventListener('click', cleanup);
+}
