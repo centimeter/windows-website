@@ -123,6 +123,17 @@ function applyCascadeIfDefault(win) {
     }
 }
 
+// --- Keep windows inside the viewport and let tall bodies scroll ---
+function fitToViewport(win) {
+    const maxTop = Math.max(0, window.innerHeight - 28 - 80);
+    if (win.offsetTop > maxTop) {
+        win.style.top = maxTop + 'px';
+    } else if (win.offsetTop < 0) {
+        win.style.top = '0px';
+    }
+    win.style.setProperty('--body-max', Math.max(120, window.innerHeight - 28 - win.offsetTop - 44) + 'px');
+}
+
 // --- Z-index stacking ---
 let activeWindow = null;
 function bringToFront(win) {
@@ -147,6 +158,7 @@ function ensureTaskbarButton(win) {
         e.stopPropagation();
         if (win.style.display === 'none') {
             win.style.display = 'block';
+            fitToViewport(win);
             bringToFront(win);
         } else if (activeWindow === win) {
             win.style.display = 'none';
@@ -170,6 +182,7 @@ function removeTaskbarButton(win) {
 function openWindow(win) {
     applyCascadeIfDefault(win);
     win.style.display = 'block';
+    fitToViewport(win);
     bringToFront(win);
     ensureTaskbarButton(win);
 }
@@ -193,6 +206,7 @@ function toggleMaximize(win) {
         win.style.right = win.dataset.preRight || '';
         win.style.width = win.dataset.preWidth || '';
         win.style.height = win.dataset.preHeight || '';
+        fitToViewport(win);
     } else {
         win.dataset.preTop = win.style.top;
         win.dataset.preLeft = win.style.left;
@@ -200,6 +214,7 @@ function toggleMaximize(win) {
         win.dataset.preWidth = win.style.width;
         win.dataset.preHeight = win.style.height;
         win.classList.add('maximized');
+        fitToViewport(win);
     }
 }
 
@@ -234,6 +249,7 @@ function makeWindowDraggable(win) {
     function closeDragElement() {
         document.removeEventListener('mouseup', closeDragElement);
         document.removeEventListener('mousemove', elementDrag);
+        fitToViewport(win);
     }
 }
 
@@ -291,7 +307,7 @@ document.querySelectorAll('.file-item').forEach(item => {
 document.querySelectorAll('.menu-bar a').forEach(link => {
     link.addEventListener('click', e => {
         e.preventDefault();
-        showDialog('Not implemented', "This menu hasn't been wired up yet. Use the desktop icons instead.");
+        showDialog('Not implemented', "Whoops, this feature has not been implemented yet, use the desktop instead.");
     });
 });
 
@@ -346,6 +362,13 @@ function showShutdownScreen() {
     overlay.addEventListener('click', () => overlay.remove());
     document.body.appendChild(overlay);
 }
+
+// --- Re-fit visible windows on viewport resize ---
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.window').forEach(w => {
+        if (w.style.display !== 'none' && w.style.display !== '') fitToViewport(w);
+    });
+});
 
 // --- Generic Win95-styled dialog ---
 function showDialog(title, message) {

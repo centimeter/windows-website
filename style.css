@@ -135,9 +135,11 @@ border-bottom-color: #dfdfdf;
 }
 
 #start-button img {
-width: 16px;
-height: 16px;
+width: auto;
+height: 15px;
 margin-right: 4px;
+object-fit: contain;
+image-rendering: -webkit-optimize-contrast;
 }
 
 #taskbar-programs {
@@ -502,6 +504,18 @@ color: black
     border-top: 1px solid #808080;
     border-bottom: 1px solid #dfdfdf;
     margin: 2px 4px;
+}
+
+/* --- Scrolling for tall windows --- */
+.window:not(.explorer-window) {
+    box-sizing: border-box;
+}
+
+.window:not(.explorer-window) > .window-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    max-height: var(--body-max, calc(100vh - 140px));
 }
 
 /* --- Maximized window --- */

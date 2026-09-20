@@ -95,13 +95,20 @@
             </div>
             <div class="content">
               <div class="file-tree file-list">
-                <div class="file-item"> one </div>
                 <div class="file-item" data-content="C-drive-list">
                     <img src="img/hdd-icon.png" alt="Hard Drive">
                     <span>Local Disk (C:)</span>
                 </div>
+                <div class="file-item" data-content="C-drive-list">
+                    <img src="img/hdd-icon.png" alt="Hard Drive">
+                    <span>UNKNOWN (D:)</span>
+                </div>
               </div>
               <div class="file-list">
+                <div class="file-item" data-content="art-archive">
+                    <img src="img/open_folder.png" alt="Folder">
+                    <span>Archive</span>
+                </div>
                 <div class="file-item" data-content="artPortfolioPage1.png">
                     <img src="img/art/art_portfolio_1.png" alt="Hard Drive" loading="lazy">
                     <span>PortfolioPg_1.png</span>
@@ -114,6 +121,46 @@
                     <img src="img/art/art_portfolio_3.png" alt="Hard Drive" loading="lazy">
                     <span>PortfolioPg_3.png</span>
                 </div>
+              </div>
+              </div>
+              <div id="status-left-1" class="status-bar">
+                <div class="status-left">4 object(s)</div>
+                <div class="status-right">57.3 MB</div>
+              </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="window explorer-window" id="art-archive-window">
+        <div class="title-bar">
+            <div class="title-bar-text">Archive</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize" class = "minimize"></button>
+                <button aria-label="Maximize" class = "maximize"></button>
+                <button aria-label="Close" class = "close"></button>
+            </div>
+        </div>
+        <div class="window-body file-window">
+            <div class="menu-bar">
+              <ul>
+                <li><a href="#">File</a></li>
+                <li><a href="#">Edit</a></li>
+                <li><a href="#">View</a></li>
+                <li><a href="#">Help</a></li>
+              </ul>
+            </div>
+            <div class="content">
+              <div class="file-tree file-list">
+                <div class="file-item" data-content="C-drive-list">
+                    <img src="img/hdd-icon.png" alt="Hard Drive">
+                    <span>Local Disk (C:)</span>
+                </div>
+                <div class="file-item" data-content="C-drive-list">
+                    <img src="img/hdd-icon.png" alt="Hard Drive">
+                    <span>UNKNOWN (D:)</span>
+                </div>
+              </div>
+              <div class="file-list">
                 <div class="file-item" data-content="dragon.jpg">
                     <img src="img/art/dragonSticker.jpg" alt="Hard Drive" loading="lazy">
                     <span>dragonSticker.jpg</span>
@@ -156,8 +203,8 @@
                 </div>
               </div>
               </div>
-              <div id="status-left-1" class="status-bar">
-                <div class="status-left">3 object(s)</div>
+              <div class="status-bar">
+                <div class="status-left">10 object(s)</div>
                 <div class="status-right">57.3 MB</div>
               </div>
             </div>
@@ -552,7 +599,7 @@
 
     <div id="taskbar">
         <button id="start-button">
-            <img src="img/windows_move.png" alt="Windows logo" style="height:120%">
+            <img src="img/windows_move.png" alt="Windows logo">
             Start
         </button>
         <div id="taskbar-programs"></div>
