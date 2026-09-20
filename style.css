@@ -26,7 +26,9 @@ color: #000;
 position: absolute;
 top: 50px;
 left: 50px;
-width: 300px;
+width: 640px;
+max-width: 94vw;
+box-sizing: border-box;
 background: #c0c0c0;
 border: 1px solid;
 border-top-color: #dfdfdf;
@@ -198,6 +200,12 @@ height: 32px;
 margin-bottom: 5px;
 }
 
+#siberia img {
+width: 44px;
+height: 44px;
+margin-bottom: 1px;
+}
+
 .icon span {
 display: block;
 font-family: 'MS Sans Serif', sans-serif;
@@ -245,6 +253,9 @@ margin-right: 5px;
 .explorer-window {
 width: 640px;
 height: 480px;
+max-width: 94vw;
+max-height: 80vh;
+box-sizing: border-box;
 background: #c0c0c0;
 border: 1px solid;
 border-top-color: #dfdfdf;
@@ -406,6 +417,23 @@ padding: 1px 4px;
 
 .portfolio-text{
 color: black
+}
+
+.chapter-nav {
+margin-top: 14px;
+padding-top: 8px;
+border-top: 1px solid #808080;
+text-align: right;
+}
+
+.chapter-nav a {
+color: #000080;
+text-decoration: underline;
+cursor: pointer;
+}
+
+.chapter-nav a:hover {
+color: #1084d0;
 }
 
 /* --- Taskbar program buttons --- */

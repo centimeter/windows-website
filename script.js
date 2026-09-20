@@ -131,6 +131,13 @@ function fitToViewport(win) {
     } else if (win.offsetTop < 0) {
         win.style.top = '0px';
     }
+    const maxLeft = Math.max(0, window.innerWidth - win.offsetWidth);
+    if (win.offsetLeft > maxLeft) {
+        win.style.left = maxLeft + 'px';
+        win.style.right = '';
+    } else if (win.offsetLeft < 0) {
+        win.style.left = '0px';
+    }
     win.style.setProperty('--body-max', Math.max(120, window.innerHeight - 28 - win.offsetTop - 44) + 'px');
 }
 
@@ -300,6 +307,17 @@ document.querySelectorAll('.file-item').forEach(item => {
         if (!contentId) return;
         const contentWindow = document.getElementById(contentId + '-window');
         if (contentWindow) openWindow(contentWindow);
+    });
+});
+
+// --- Chapter "next" links inside content windows ---
+document.querySelectorAll('.next-chapter').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('data-target');
+        if (!targetId) return;
+        const targetWindow = document.getElementById(targetId);
+        if (targetWindow) openWindow(targetWindow);
     });
 });
 
